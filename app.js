@@ -4,7 +4,7 @@ const USERS = [
 ];
 
 const MODULES = [
-  { titulo: "Turmas e Alunos", desc: "Gestão de turnos, classes, turmas e fichas de alunos.", perfis: ["Coordenador de Turno", "Direcção"] },
+  { titulo: "Turmas e Alunos", desc: "Gestão de turnos, classes, turmas e fichas de alunos.", perfis: ["Coordenador de Turno", "Direcção"], link: "turmas.html" },
   { titulo: "Registo de Ocorrências", desc: "Registar incidentes, envolvidos e testemunhas.", perfis: ["Coordenador de Turno"] },
   { titulo: "Medidas Disciplinares", desc: "Aplicar e acompanhar o cumprimento de medidas.", perfis: ["Coordenador de Turno"] },
   { titulo: "Histórico do Aluno", desc: "Consultar ocorrências, medidas e contactos por aluno.", perfis: ["Coordenador de Turno", "Direcção"] }
@@ -42,9 +42,15 @@ if (userInfo) {
   } else {
     userInfo.textContent = `${user.nome} (${user.perfil})`;
     const grid = document.getElementById("modulesGrid");
-    MODULES.filter(m => m.perfis.includes(user.perfil)).forEach(m => {
+  MODULES.filter(m => m.perfis.includes(user.perfil)).forEach(m => {
       const card = document.createElement("div");
       card.className = "card";
+      if (m.link) {
+        card.style.cursor = "pointer";
+        card.addEventListener("click", () => {
+          window.location.href = m.link;
+        });
+      }
       card.innerHTML = `<h3>${m.titulo}</h3><p>${m.desc}</p>`;
       grid.appendChild(card);
     });
