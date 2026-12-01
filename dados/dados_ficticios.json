@@ -1,0 +1,16 @@
+{
+  "turnos": ["Manhã", "Tarde"],
+  "turmas": [
+    { "id": 1, "nome": "10.ª A", "classe": "10.ª Classe", "turno": "Manhã" },
+    { "id": 2, "nome": "11.ª B", "classe": "11.ª Classe", "turno": "Tarde" },
+    { "id": 3, "nome": "12.ª A", "classe": "12.ª Classe", "turno": "Manhã" }
+  ],
+  "alunos": [
+    { "processo": "2026001", "nome": "Beatriz Nzinga", "turma": "10.ª A", "turno": "Manhã", "contactoEncarregado": "923 000 101" },
+    { "processo": "2026002", "nome": "Carlos Kiala", "turma": "10.ª A", "turno": "Manhã", "contactoEncarregado": "923 000 102" },
+    { "processo": "2026003", "nome": "Daniela Muxima", "turma": "11.ª B", "turno": "Tarde", "contactoEncarregado": "923 000 103" },
+    { "processo": "2026004", "nome": "Eduardo Tchissola", "turma": "11.ª B", "turno": "Tarde", "contactoEncarregado": "923 000 104" },
+    { "processo": "2026005", "nome": "Fátima Ngola", "turma": "12.ª A", "turno": "Manhã", "contactoEncarregado": "923 000 105" },
+    { "processo": "2026006", "nome": "Gonçalo Lukeni", "turma": "12.ª A", "turno": "Manhã", "contactoEncarregado": "923 000 106" }
+  ]
+}
