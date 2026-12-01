@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caderneta Digital — Turnos, Turmas e Alunos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Caderneta Digital</h1>
+    <div>
+      <a href="dashboard.html" class="link-voltar">Voltar ao Painel</a>
+      <span id="userInfo"></span>
+      <button type="button" id="logoutBtn" class="btn-secondary">Sair</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <h2>Gestão de Turnos, Classes, Turmas e Alunos</h2>
+    <p>Cadastre novas turmas e alunos ou filtre a listagem escolar existente (dados fictícios — Lei n.º 22/11).</p>
+
+    <div id="alerta-turmas" role="alert" aria-live="polite" hidden></div>
+
+    <section class="grelha-formularios" aria-label="Formulários de registo">
+      <article class="card">
+        <h3>Registar Nova Turma</h3>
+        <form id="form-turma" novalidate>
+          <div class="campo-grupo">
+            <label for="turma-turno">Turno</label>
+            <select id="turma-turno" required>
+              <option value="">Seleccione o turno...</option>
+              <option value="Manhã">Manhã</option>
+              <option value="Tarde">Tarde</option>
+            </select>
+          </div>
+          <div class="campo-grupo">
+            <label for="turma-classe">Classe</label>
+            <input type="text" id="turma-classe" placeholder="ex: 10.ª Classe" required>
+          </div>
+          <div class="campo-grupo">
+            <label for="turma-nome">Designação da Turma</label>
+            <input type="text" id="turma-nome" placeholder="ex: 10.ª C" required>
+          </div>
+          <button type="submit" class="btn-primary">Guardar Turma</button>
+        </form>
+      </article>
+
+      <article class="card">
+        <h3>Registar Novo Aluno</h3>
+        <form id="form-aluno" novalidate>
+          <div class="campo-grupo">
+            <label for="aluno-nome">Nome Completo (Fictício)</label>
+            <input type="text" id="aluno-nome" placeholder="ex: João Kiala" required>
+          </div>
+          <div class="campo-grupo">
+            <label for="aluno-processo">Número de Processo</label>
+            <input type="text" id="aluno-processo" placeholder="ex: 2026007" required>
+          </div>
+          <div class="campo-grupo">
+            <label for="aluno-turma">Turma</label>
+            <select id="aluno-turma" required>
+              <option value="">A carregar turmas...</option>
+            </select>
+          </div>
+          <div class="campo-grupo">
+            <label for="aluno-contacto">Contacto do Encarregado (Fictício)</label>
+            <input type="tel" id="aluno-contacto" placeholder="ex: 923 000 107" required>
+          </div>
+          <button type="submit" class="btn-primary">Registar Aluno</button>
+        </form>
+      </article>
+    </section>
+
+    <section class="card secao-tabela" aria-labelledby="titulo-listagem">
+      <div class="cabecalho-listagem">
+        <h3 id="titulo-listagem">Alunos Matriculados</h3>
+        <div class="barra-filtros">
+          <div class="filtro-item">
+            <label for="filtro-turno">Filtrar por Turno:</label>
+            <select id="filtro-turno">
+              <option value="TODOS">Todos os Turnos</option>
+              <option value="Manhã">Manhã</option>
+              <option value="Tarde">Tarde</option>
+            </select>
+          </div>
+          <div class="filtro-item">
+            <label for="filtro-turma">Filtrar por Turma:</label>
+            <select id="filtro-turma">
+              <option value="TODAS">Todas as Turmas</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabela-responsiva">
+        <table class="tabela-dados">
+          <thead>
+            <tr>
+              <th scope="col">N.º Processo</th>
+              <th scope="col">Nome do Aluno</th>
+              <th scope="col">Turma</th>
+              <th scope="col">Turno</th>
+              <th scope="col">Contacto Encarregado</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-alunos-corpo">
+            <tr><td colspan="5">A carregar registos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="validacao_turmas.js"></script>
+  <script src="turmas.js"></script>
+</body>
+</html>
