@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caderneta Digital | Coordenador de Turno</title>
+  <!-- Ícones da biblioteca Lucide (carregada por CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Menu lateral principal -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><i data-lucide="graduation-cap"></i></div>
+        <div><strong>Caderneta</strong><small>Digital</small></div>
+        <button class="icon-button mobile-close" id="closeSidebar" aria-label="Fechar menu"><i data-lucide="x"></i></button>
+      </div>
+
+      <div class="side-label">MENU PRINCIPAL</div>
+      <nav class="navigation" aria-label="Navegação principal">
+        <button class="nav-link active" data-view="dashboard"><i data-lucide="layout-dashboard"></i>Dashboard</button>
+        <button class="nav-link" data-view="alunos"><i data-lucide="users"></i>Alunos</button>
+        <button class="nav-link" data-view="encarregados"><i data-lucide="user-round-check"></i>Encarregados</button>
+        <button class="nav-link" data-view="ocorrencias"><i data-lucide="alert-triangle"></i>Ocorrências</button>
+        <button class="nav-link" data-view="medidas"><i data-lucide="scale"></i>Medidas disciplinares</button>
+        <button class="nav-link" data-view="contactos"><i data-lucide="phone"></i>Contactos</button>
+        <button class="nav-link" data-view="reunioes"><i data-lucide="calendar-days"></i>Reuniões</button>
+        <button class="nav-link" data-view="relatorios"><i data-lucide="chart-no-axes-column"></i>Relatórios</button>
+      </nav>
+
+      <div class="side-label management-label">GESTÃO</div>
+      <nav class="navigation">
+        <button class="nav-link" data-view="estrutura"><i data-lucide="school"></i>Turmas e cursos</button>
+        <button class="nav-link" data-view="utilizadores"><i data-lucide="shield-check"></i>Utilizadores</button>
+        <button class="nav-link" data-view="definicoes"><i data-lucide="settings"></i>Definições</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon"><i data-lucide="book-open-check"></i></div>
+          <strong>Precisa de ajuda?</strong>
+          <p>Consulte as informações de utilização da plataforma.</p>
+          <button id="helpButton">Ajuda da plataforma</button>
+        </div>
+        <div class="user-mini">
+          <div class="avatar">CT</div>
+          <div><strong>Coordenador</strong><small>Coordenador de turno</small></div>
+          <i data-lucide="more-vertical"></i>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Área principal: o JavaScript troca o conteúdo conforme o módulo escolhido -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-toggle" id="openSidebar" aria-label="Abrir menu"><i data-lucide="menu"></i></button>
+          <div class="breadcrumb">Caderneta Digital <span>/</span> <strong id="breadcrumbCurrent">Dashboard</strong></div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-box"><i data-lucide="search"></i><input id="globalSearch" type="search" placeholder="Pesquisar..."></div>
+          <button class="icon-button notification-button" id="notificationButton" aria-label="Notificações"><i data-lucide="bell"></i><span></span></button>
+          <div class="profile"><div class="avatar">CT</div><div><strong>Coordenador</strong><small>Administrador</small></div><i data-lucide="chevron-down"></i></div>
+        </div>
+      </header>
+
+      <section class="page-content" id="pageContent">
+        <!-- Conteúdo inicial do dashboard -->
+      </section>
+      <footer class="footer">Caderneta Digital <span>•</span> Protótipo académico</footer>
+    </main>
+  </div>
+
+  <!-- Janela modal reutilizada para adicionar e editar registos -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><h2 id="modalTitle">Novo registo</h2><p id="modalDescription">Preencha os campos abaixo.</p></div><button class="icon-button" id="modalClose" aria-label="Fechar"><i data-lucide="x"></i></button></div>
+      <form id="recordForm">
+        <div class="modal-fields" id="modalFields"></div>
+        <div class="modal-actions"><button type="button" class="button button-light" id="cancelModal">Cancelar</button><button type="submit" class="button button-primary"><i data-lucide="save"></i> Guardar registo</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
