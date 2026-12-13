@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caderneta Digital | Coordenador de Turno</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><i data-lucide="graduation-cap"></i></div>
+        <div><strong>Caderneta</strong><small>Digital</small></div>
+        <button class="icon-button mobile-close" id="closeSidebar" aria-label="Fechar menu"><i data-lucide="x"></i></button>
+      </div>
+
+      <div class="side-label">MENU PRINCIPAL</div>
+      <nav class="navigation" aria-label="Navegação principal">
+        <button class="nav-link active" data-view="dashboard"><i data-lucide="layout-dashboard"></i>Dashboard</button>
+        <button class="nav-link" data-view="alunos"><i data-lucide="users"></i>Alunos</button>
+        <button class="nav-link" data-view="encarregados"><i data-lucide="user-round-check"></i>Encarregados</button>
+        <button class="nav-link" data-view="ocorrencias"><i data-lucide="alert-triangle"></i>Ocorrências</button>
+        <button class="nav-link" data-view="medidas"><i data-lucide="scale"></i>Medidas disciplinares</button>
+        <button class="nav-link" data-view="contactos"><i data-lucide="phone"></i>Contactos</button>
+        <button class="nav-link" data-view="reunioes"><i data-lucide="calendar-days"></i>Reuniões</button>
+        <button class="nav-link" data-view="relatorios"><i data-lucide="chart-no-axes-column"></i>Relatórios</button>
+      </nav>
+
+      <div class="side-label management-label">GESTÃO</div>
+      <nav class="navigation">
+        <button class="nav-link" data-view="estrutura"><i data-lucide="school"></i>Turmas e cursos</button>
+        {% if user.perfil == 'Administrador' %}
+        <button class="nav-link" data-view="utilizadores" id="navUtilizadores"><i data-lucide="shield-check"></i>Utilizadores</button>
+        {% endif %}
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="user-mini">
+          <div class="avatar" id="sideAvatar">{{ user.nome[:2].upper() }}</div>
+          <div>
+            <strong id="sideUserName">{{ user.nome }}</strong>
+            <small id="sideUserRole">{{ user.perfil }}</small>
+          </div>
+          <a href="{{ url_for('logout') }}" class="icon-button" title="Terminar sessão" aria-label="Terminar sessão" style="color:#ff9b9b;margin-left:auto;">
+            <i data-lucide="log-out"></i>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-toggle" id="openSidebar" aria-label="Abrir menu"><i data-lucide="menu"></i></button>
+          <div class="breadcrumb">Caderneta Digital <span>/</span> <strong id="breadcrumbCurrent">Dashboard</strong></div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-box"><i data-lucide="search"></i><input id="globalSearch" type="search" placeholder="Pesquisar na tabela..."></div>
+          <div class="profile">
+            <div class="avatar" id="topAvatar">{{ user.nome[:2].upper() }}</div>
+            <div>
+              <strong id="topUserName">{{ user.nome }}</strong>
+              <small id="topUserRole">{{ user.perfil }}</small>
+            </div>
+            <a href="{{ url_for('logout') }}" class="button button-light" style="margin-left:10px;padding:7px 10px;text-decoration:none;">
+              <i data-lucide="log-out"></i> Sair
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <section class="page-content" id="pageContent"></section>
+      <footer class="footer">Caderneta Digital <span>•</span> Flask + PostgreSQL</footer>
+    </main>
+  </div>
+
+  <!-- MODAL DE FORMULÁRIOS (CRIAR / EDITAR) -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div><h2 id="modalTitle">Novo registo</h2><p id="modalDescription">Preencha os campos abaixo.</p></div>
+        <button class="icon-button" id="modalClose" aria-label="Fechar"><i data-lucide="x"></i></button>
+      </div>
+      <form id="recordForm">
+        <div class="modal-fields" id="modalFields"></div>
+        <div class="modal-actions">
+          <button type="button" class="button button-light" id="cancelModal">Cancelar</button>
+          <button type="submit" class="button button-primary"><i data-lucide="save"></i> Guardar registo</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- MODAL DE HISTÓRICO INDIVIDUAL DO ALUNO -->
+  <!-- MODAL DE HISTÓRICO INDIVIDUAL DO ALUNO -->
+  <div class="modal-backdrop" id="historyBackdrop" aria-hidden="true">
+    <section class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+      <div class="modal-header">
+        <div><h2 id="historyTitle">Histórico do Aluno</h2><p id="historySubtitle">Ficha individual completa</p></div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="button button-primary" id="downloadHistoryPdf" style="padding:7px 12px;">
+            <i data-lucide="download"></i> Baixar PDF
+          </button>
+          <button class="icon-button" id="historyClose" aria-label="Fechar"><i data-lucide="x"></i></button>
+        </div>
+      </div>
+      <div class="modal-body-pad" id="historyContent"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
