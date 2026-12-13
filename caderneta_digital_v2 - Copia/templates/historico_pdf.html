@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Ficha Disciplinar — {{ aluno.nome }}</title>
+  <style>
+    @page { size: A4; margin: 18mm; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #1e293b;
+      font-size: 12px;
+      line-height: 1.5;
+      margin: 0;
+      padding: 20px;
+    }
+    .no-print {
+      background: #f1f5f9;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-print {
+      background: #1d4ed8;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { padding: 0; }
+    }
+    .header {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .header h1 { margin: 0; font-size: 18px; color: #0f172a; text-transform: uppercase; }
+    .header p { margin: 2px 0 0; color: #475569; font-size: 11px; }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+    }
+    .info-item strong { display: block; font-size: 10px; text-transform: uppercase; color: #64748b; }
+    .info-item span { font-size: 13px; font-weight: 600; color: #0f172a; }
+    h2 {
+      font-size: 13px;
+      text-transform: uppercase;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 6px 10px;
+      margin: 18px 0 8px;
+      border-left: 4px solid #1d4ed8;
+    }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 10px; }
+    th, td { border: 1px solid #cbd5e1; padding: 7px 8px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-size: 11px; color: #334155; }
+    .empty { color: #64748b; font-style: italic; margin: 6px 0 12px; }
+    .footer-sign {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      text-align: center;
+    }
+    .line { border-top: 1px solid #334155; padding-top: 6px; font-size: 11px; color: #475569; }
+    .legal {
+      margin-top: 25px;
+      font-size: 10px;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body onload="window.print()">
+
+  <div class="no-print">
+    <span><strong>Pré-visualização do Documento:</strong> Escolha <em>"Guardar como PDF"</em> na janela de impressão.</span>
+    <button class="btn-print" onclick="window.print()">Guardar / Imprimir PDF</button>
+  </div>
+
+  <div class="header">
+    <div>
+      <h1>Caderneta Digital — Ficha Individual do Aluno</h1>
+      <p>Registo Disciplinar e Acompanhamento Pedagógico</p>
+    </div>
+    <div style="text-align:right;font-size:11px;color:#475569;">
+      Emitido por: <strong>{{ user.nome }}</strong> ({{ user.perfil }})
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-item"><strong>Nome Completo</strong><span>{{ aluno.nome }}</span></div>
+    <div class="info-item"><strong>N.º de Processo</strong><span>{{ aluno.numero }}</span></div>
+    <div class="info-item"><strong>Estado</strong><span>{{ aluno.estado }}</span></div>
+    <div class="info-item"><strong>Turma</strong><span>{{ aluno.turma }}</span></div>
+    <div class="info-item"><strong>Turno</strong><span>{{ aluno.turno or 'Manhã' }}</span></div>
+    <div class="info-item"><strong>Curso</strong><span>{{ aluno.curso or '—' }}</span></div>
+  </div>
+
+  <h2>1. Encarregados de Educação ({{ encarregados|length }})</h2>
+  {% if encarregados %}
+  <table>
+    <thead><tr><th>Nome</th><th>Parentesco</th><th>Telefone</th></tr></thead>
+    <tbody>
+      {% for e in encarregados %}
+      <tr><td>{{ e.nome }}</td><td>{{ e.parentesco or '—' }}</td><td>{{ e.telefone }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="empty">Sem encarregados de educação registados.</p>{% endif %}
+
+  <h2>2. Histórico de Ocorrências ({{ ocorrencias|length }})</h2>
+  {% if ocorrencias %}
+  <table>
+    <thead><tr><th>Data</th><th>Título / Tipo</th><th>Descrição e Testemunhas</th><th>Estado</th></tr></thead>
+    <tbody>
+      {% for o in ocorrencias %}
+      <tr>
+        <td style="white-space:nowrap;">{{ o.data }}</td>
+        <td><strong>{{ o.titulo }}</strong><br><small>{{ o.tipo }} • {{ o.turma }}</small></td>
+        <td>{{ o.descricao }}{% if o.testemunhas %}<br><small><em>Testemunhas: {{ o.testemunhas }}</em></small>{% endif %}</td>
+        <td>{{ o.estado }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="empty">Nenhuma ocorrência registada para este aluno.</p>{% endif %}
+
+  <h2>3. Medidas Disciplinares Aplicadas ({{ medidas|length }})</h2>
+  {% if medidas %}
+  <table>
+    <thead><tr><th>Data</th><th>Medida Aplicada</th><th>Ocorrência de Origem</th><th>Prazo</th><th>Estado</th></tr></thead>
+    <tbody>
+      {% for m in medidas %}
+      <tr>
+        <td style="white-space:nowrap;">{{ m.data }}</td>
+        <td><strong>{{ m.medida }}</strong></td>
+        <td>{{ m.ocorrencia_titulo or 'Geral' }}</td>
+        <td style="white-space:nowrap;">{{ m.prazo or '—' }}</td>
+        <td>{{ m.estado }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="empty">Nenhuma medida disciplinar aplicada.</p>{% endif %}
+
+  <h2>4. Registo de Contactos com Encarregados ({{ contactos|length }})</h2>
+  {% if contactos %}
+  <table>
+    <thead><tr><th>Data</th><th>Encarregado</th><th>Canal</th><th>Resultado / Observações</th></tr></thead>
+    <tbody>
+      {% for c in contactos %}
+      <tr>
+        <td style="white-space:nowrap;">{{ c.data }}</td>
+        <td>{{ c.encarregado or '—' }}</td>
+        <td>{{ c.canal }}</td>
+        <td>{{ c.resultado }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="empty">Nenhum contacto registado.</p>{% endif %}
+
+  <div class="footer-sign">
+    <div class="line">O Coordenador de Turno / Direcção</div>
+    <div class="line">O Encarregado de Educação</div>
+  </div>
+
+  <div class="legal">
+    Documento confidencial de uso exclusivo institucional. Tratamento de dados pessoais em conformidade com a Lei n.º 22/11 (Lei da Protecção de Dados Pessoais).
+  </div>
+
+</body>
+</html>

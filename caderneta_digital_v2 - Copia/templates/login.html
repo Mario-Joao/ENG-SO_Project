@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sessão | Caderneta Digital</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-mark"><i data-lucide="graduation-cap"></i></div>
+        <div>
+          <h1>Caderneta Digital</h1>
+          <p>Coordenação de Turno • Acesso Restrito</p>
+        </div>
+      </div>
+
+      <form method="POST" action="{{ url_for('login_page') }}" class="login-form">
+        <div class="field">
+          <label for="loginEmail">Email institucional *</label>
+          <input id="loginEmail" name="email" type="email" placeholder="ex.: coordenador@escola.ao" required autofocus>
+        </div>
+        <div class="field">
+          <label for="loginSenha">Palavra-passe *</label>
+          <input id="loginSenha" name="senha" type="password" placeholder="Introduza a sua palavra-passe" required>
+        </div>
+
+        {% if erro %}
+        <div class="login-error" role="alert">{{ erro }}</div>
+        {% endif %}
+
+        <button type="submit" class="button button-primary login-submit">
+          <i data-lucide="log-in"></i> Entrar na plataforma
+        </button>
+      </form>
+
+      <div class="login-hint">
+        <strong>Contas de demonstração (dados fictícios):</strong>
+        <small>Admin: <code>admin@escola.ao</code> / <code>Admin@2026</code></small>
+        <small>Coordenador: <code>coordenador@escola.ao</code> / <code>Coord@2026</code></small>
+        <small>Direcção: <code>direccao@escola.ao</code> / <code>Dir@2026</code></small>
+        <small>Consulta: <code>consulta@escola.ao</code> / <code>Cons@2026</code></small>
+      </div>
+    </div>
+  </div>
+  <script>
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>
