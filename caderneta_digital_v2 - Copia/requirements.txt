@@ -1,5 +1,5 @@
 Flask
-psycopg-binary[binary]
+psycopg[binary]
 werkzeug
 python-dotenv
 gunicorn
