@@ -39,6 +39,7 @@ def init_default_users():
         conn.close()
     except Exception as e:
         print(f"[AVISO] Não foi possível inicializar utilizadores padrão: {e}")
+    init_default_users()
 
 
 # =====================================================================
